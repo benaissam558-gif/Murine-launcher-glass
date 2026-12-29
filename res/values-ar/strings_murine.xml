@@ -209,4 +209,13 @@
     <string name="qsb_capsule_position_below">أسفل الأيقونات</string>
     <string name="qsb_capsule_position_above">فوق الأيقونات</string>
     <string name="qsb_capsule_position_top">أعلى شاشة الهاتف</string>
+    <string name="pref_qsb_material_color_title">لون الشريط (الوضعية المادية)</string>
+    <string name="qsb_material_color_system">سطح النظام</string>
+    <string name="qsb_material_color_obsidian">أسود داكن</string>
+    <string name="qsb_material_color_slate">رمادي مزرق</string>
+    <string name="qsb_material_color_ocean">أزرق محيطي</string>
+    <string name="qsb_material_color_emerald">أخضر زمردي</string>
+    <string name="qsb_material_color_burgundy">عنابي</string>
+    <string name="qsb_material_color_amber">كهرماني</string>
+    <string name="qsb_material_color_white">فاتح</string>
 </resources>

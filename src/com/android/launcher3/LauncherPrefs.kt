@@ -432,6 +432,8 @@ constructor(@ApplicationContext private val encryptedContext: Context) {
         @JvmField
         val QSB_CAPSULE_STYLE = backedUpItem(SettingsQsbFragment.CAPSULE_STYLE, app.murinelauncher.widget.search.QsbCapsuleStyle.GLASS)
         @JvmField
+        val QSB_MATERIAL_COLOR = backedUpItem(SettingsQsbFragment.MATERIAL_COLOR, app.murinelauncher.widget.search.QsbMaterialColor.SYSTEM)
+        @JvmField
         val QSB_SHOW_CLOCK_DATE = backedUpItem(SettingsQsbFragment.SHOW_CLOCK_DATE, false)
         @JvmField
         val QSB_CAPSULE_POSITION = backedUpItem(SettingsQsbFragment.CAPSULE_POSITION, app.murinelauncher.widget.search.QsbCapsulePosition.BELOW_ICONS)

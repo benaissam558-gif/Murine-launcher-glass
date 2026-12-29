@@ -149,8 +149,11 @@ public class ActivityAllAppsContainerView<T extends Context & ActivityContext>
                 @Override
                 public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
                     updateHeaderScroll(recyclerView.computeVerticalScrollOffset());
-                    if (mFloatingSearchCapsule != null && dy != 0) {
-                        mFloatingSearchCapsule.notifyScrolled(dy);
+                    if (mFloatingSearchCapsule != null) {
+                        mFloatingSearchCapsule.setBackdropSource(recyclerView);
+                        if (dy != 0) {
+                            mFloatingSearchCapsule.notifyScrolled(dy);
+                        }
                     }
                 }
 
@@ -1720,6 +1723,9 @@ public class ActivityAllAppsContainerView<T extends Context & ActivityContext>
 
     protected void onInitializeRecyclerView(RecyclerView rv) {
         rv.addOnScrollListener(mScrollListener);
+        if (mFloatingSearchCapsule != null && rv.getId() == R.id.apps_list_view) {
+            mFloatingSearchCapsule.setBackdropSource(rv);
+        }
         mSearchUiDelegate.onInitializeRecyclerView(rv);
     }
 

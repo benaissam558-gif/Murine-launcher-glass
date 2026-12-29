@@ -107,17 +107,72 @@ object CapsuleBackdropHelper {
     }
 
     /**
+     * Builds the AGSL rounded-rect refraction RenderEffect adapted from Ever-Dialer
+     * for use on a backdrop `RenderNode` (API 33+), falling back to a soft blur on API 31–32.
+     */
+    @JvmStatic
+    fun buildGlassRefractionEffect(
+        width: Float,
+        height: Float,
+        cornerRadiusPx: Float,
+        density: Float
+    ): RenderEffect? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
+        if (width <= 1f || height <= 1f) return null
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            try {
+                val shader = cachedRefractionShader ?: RuntimeShader(GLASS_REFRACTION_SHADER).also {
+                    cachedRefractionShader = it
+                }
+                val maxR = minOf(width, height) * 0.5f
+                val r = cornerRadiusPx.coerceIn(0f, maxR)
+                val refractionHeight = (minOf(width, height) * 0.45f).coerceAtLeast(10f * density)
+                val refractionAmount = -(16f * density)
+                shader.setFloatUniform("size", width, height)
+                shader.setFloatUniform("offset", 0f, 0f)
+                shader.setFloatUniform("cornerRadii", r, r, r, r)
+                shader.setFloatUniform("refractionHeight", refractionHeight)
+                shader.setFloatUniform("refractionAmount", refractionAmount)
+                shader.setFloatUniform("depthEffect", 0.42f)
+
+                val refractionEffect = RenderEffect.createRuntimeShaderEffect(shader, "content")
+                val subtleBlurPx = 3.5f * density
+                val subtleBlur = RenderEffect.createBlurEffect(
+                    subtleBlurPx, subtleBlurPx, Shader.TileMode.CLAMP
+                )
+                return RenderEffect.createChainEffect(refractionEffect, subtleBlur)
+            } catch (_: Throwable) {
+                // Fall back to RenderEffect blur if RuntimeShader fails on a vendor GPU.
+            }
+        }
+        val blurPx = 12f * density
+        return RenderEffect.createBlurEffect(blurPx, blurPx, Shader.TileMode.CLAMP)
+    }
+
+    /**
+     * Builds a uniform soft frosted blur RenderEffect for a backdrop `RenderNode` (API 31+).
+     */
+    @JvmStatic
+    fun buildFrostedBlurEffect(density: Float): RenderEffect? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
+        val blurPx = 22f * density
+        return RenderEffect.createBlurEffect(blurPx, blurPx, Shader.TileMode.CLAMP)
+    }
+
+    /**
      * Applies the selected [QsbCapsuleStyle] to [backdropView] only, leaving
      * [contentView] untouched with `setRenderEffect(null)`.
      */
     @JvmStatic
+    @JvmOverloads
     fun applyStyle(
         context: Context,
         backdropView: View,
         contentView: View?,
         style: QsbCapsuleStyle,
         cornerRadiusPx: Float,
-        alphaFraction: Float = 1f
+        alphaFraction: Float = 1f,
+        materialColor: Int? = null
     ) {
         val isDark = Utilities.isDarkTheme(context)
         val density = context.resources.displayMetrics.density
@@ -137,7 +192,7 @@ object CapsuleBackdropHelper {
                 bg.setStroke(
                     maxOf(1, (1.25f * density).toInt()),
                     ColorUtils.setAlphaComponent(
-                        if (isDark) Color.WHITE else Color.rgb(255, 255, 255),
+                        Color.WHITE,
                         (strokeAlpha * 255f).toInt().coerceIn(0, 255)
                     )
                 )
@@ -175,9 +230,8 @@ object CapsuleBackdropHelper {
             }
 
             QsbCapsuleStyle.MATERIAL -> {
-                val baseColor = if (isDark) Color.rgb(38, 40, 46) else Color.rgb(241, 243, 248)
-                val fillAlpha = (0.98f * clampedAlpha * 255f).toInt().coerceIn(0, 255)
-                bg.setColor(ColorUtils.setAlphaComponent(baseColor, fillAlpha))
+                val baseColor = materialColor ?: if (isDark) Color.rgb(38, 40, 46) else Color.rgb(241, 243, 248)
+                bg.setColor(ColorUtils.setAlphaComponent(baseColor, 255))
                 bg.setStroke(
                     maxOf(1, (1f * density).toInt()),
                     ColorUtils.setAlphaComponent(

@@ -44,6 +44,11 @@
             android:persistent="true"
             app:showPreviewIcon="false" />
         <app.murinelauncher.widget.radio.RadioGroupPreference
+            android:key="qsb_material_color"
+            android:title="@string/pref_qsb_material_color_title"
+            android:persistent="true"
+            app:showPreviewIcon="true" />
+        <app.murinelauncher.widget.radio.RadioGroupPreference
             android:key="qsb_capsule_position"
             android:title="@string/pref_qsb_capsule_position_title"
             android:persistent="true"

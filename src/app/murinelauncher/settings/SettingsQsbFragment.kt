@@ -30,6 +30,7 @@ public final class SettingsQsbFragment: AbstractSettingsFragment() {
         const val SEARCH_BAR_ALPHA: String = "qsb_bar_alpha"
         const val SEARCH_BUBBLE_ALPHA: String = "qsb_box_alpha"
         const val CAPSULE_STYLE: String = "qsb_capsule_style"
+        const val MATERIAL_COLOR: String = "qsb_material_color"
         const val SHOW_CLOCK_DATE: String = "qsb_show_clock_date"
         const val CAPSULE_POSITION: String = "qsb_capsule_position"
         const val SEARCH_HISTORY_SIZE: String = "qsb_history_size"
@@ -130,6 +131,33 @@ public final class SettingsQsbFragment: AbstractSettingsFragment() {
                 preference.asEnum(app.murinelauncher.widget.search.QsbCapsuleStyle::class.java).apply {
                     setDefaultValue(LauncherPrefs.QSB_CAPSULE_STYLE.defaultValue)
                     setTextProvider { ctx, style -> ctx.getString(style.labelRes) }
+                    setOnSelected { style ->
+                        findPreference<Preference>(MATERIAL_COLOR)?.isVisible =
+                            style == app.murinelauncher.widget.search.QsbCapsuleStyle.MATERIAL
+                    }
+                }
+                return true
+            }
+            MATERIAL_COLOR -> {
+                preference as RadioGroupPreference
+                val isMaterial = LauncherPrefs.QSB_CAPSULE_STYLE.get(requireContext()) ==
+                    app.murinelauncher.widget.search.QsbCapsuleStyle.MATERIAL
+                preference.isVisible = isMaterial
+                preference.asEnum(app.murinelauncher.widget.search.QsbMaterialColor::class.java).apply {
+                    setDefaultValue(LauncherPrefs.QSB_MATERIAL_COLOR.defaultValue)
+                    setTextProvider { ctx, color -> ctx.getString(color.labelRes) }
+                    setIconProvider { ctx, color ->
+                        val size = (24f * ctx.resources.displayMetrics.density).toInt()
+                        android.graphics.drawable.GradientDrawable().apply {
+                            shape = android.graphics.drawable.GradientDrawable.OVAL
+                            setColor(color.resolveColor(ctx))
+                            setStroke(
+                                maxOf(1, (1f * ctx.resources.displayMetrics.density).toInt()),
+                                android.graphics.Color.argb(60, 128, 128, 128)
+                            )
+                            setSize(size, size)
+                        }
+                    }
                 }
                 return true
             }

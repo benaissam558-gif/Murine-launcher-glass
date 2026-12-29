@@ -128,6 +128,15 @@
     <string name="qsb_capsule_position_below">Below icons</string>
     <string name="qsb_capsule_position_above">Above icons</string>
     <string name="qsb_capsule_position_top">Top of screen</string>
+    <string name="pref_qsb_material_color_title">Material bar color</string>
+    <string name="qsb_material_color_system">System surface</string>
+    <string name="qsb_material_color_obsidian">Obsidian</string>
+    <string name="qsb_material_color_slate">Slate</string>
+    <string name="qsb_material_color_ocean">Ocean</string>
+    <string name="qsb_material_color_emerald">Emerald</string>
+    <string name="qsb_material_color_burgundy">Burgundy</string>
+    <string name="qsb_material_color_amber">Amber</string>
+    <string name="qsb_material_color_white">Light</string>
 
     <!-- Murine smartspace / clock widget -->
     <string name="smartspace_mode_clock">Clock</string>
