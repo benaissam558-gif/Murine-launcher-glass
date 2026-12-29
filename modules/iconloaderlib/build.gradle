@@ -1,0 +1,33 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace = "com.android.launcher3.icons"
+    compileSdk = 36
+
+    defaultConfig {
+        minSdk = 26
+        targetSdk = 36
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables.useSupportLibrary = true
+    }
+    sourceSets {
+        main {
+            java.srcDirs = ['src', 'src_full_lib']
+            kotlin.directories.add('src')
+            res.srcDirs = ['res']
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+}
+
+dependencies {
+    implementation libs.androidx.palette.ktx
+    implementation libs.androidx.tracing
+    compileOnly project(':flagslib')
+}
